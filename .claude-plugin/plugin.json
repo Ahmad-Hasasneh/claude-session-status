@@ -1,6 +1,6 @@
 {
   "name": "session-status",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live status of every Claude Code session on this machine, with a coloured dot on each Claude tab in VS Code",
   "author": { "name": "Ahmad Hasasneh" },
   "homepage": "https://github.com/Ahmad-Hasasneh/claude-session-status",

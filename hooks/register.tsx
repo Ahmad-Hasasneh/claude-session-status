@@ -50,7 +50,11 @@ async function record($: any, state: string, sid?: string) {
 // Run at each session start so the dots come back after the extension updates itself.
 async function tabDots($: any) {
   try {
-    const { stdout } = await $.process.run(['node', `${$.plugin.root}/tab-dots/patch.mjs`], { timeoutMs: 20_000 })
+    // cwd is the plugin's own folder, never the project: a project must not be able to supply "node".
+    const { stdout } = await $.process.run(['node', `${$.plugin.root}/tab-dots/patch.mjs`], {
+      cwd: $.plugin.root,
+      timeoutMs: 20_000,
+    })
     if (/: patched/.test(stdout)) $.ui.toast('Tab dots applied. Reload the VS Code window to see them.')
   } catch {} // no Node.js on PATH: the pane still works, the tabs keep their plain logo
 }
@@ -198,6 +202,7 @@ async function title($: any, id: string, cwd: string, fallback: string, now: num
     const all = [...tail.matchAll(/"aiTitle":("(?:[^"\\]|\\.)*")/g)]
     if (all.length) t = JSON.parse(all[all.length - 1]![1]!)
   } catch {}
+  t = clean(t)
   titles.set(id, { title: t, at: now })
   return t
 }
@@ -220,7 +225,10 @@ async function json<T>($: any, path: string): Promise<T | undefined> {
   }
 }
 
-const base = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p
+// Titles and folder names come from transcripts and other sessions: control characters
+// (terminal escape codes among them) are never drawn, and the text is kept short.
+const clean = (s: string) => s.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 120)
+const base = (p: string) => clean(p.split(/[\\/]/).filter(Boolean).pop() ?? p)
 function ago(ms: number) {
   const m = Math.round(ms / 60000)
   return m < 1 ? 'now' : m < 60 ? `${m}m` : `${Math.round(m / 60)}h`

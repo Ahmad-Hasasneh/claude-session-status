@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Security: session titles and folder names shown in the pane have control characters removed and are capped at 120 characters.
+- Security: the tab-dots step starts Node from the plugin's own folder, not from the project folder.
+
 ## 1.0.0
 
 First public version.
