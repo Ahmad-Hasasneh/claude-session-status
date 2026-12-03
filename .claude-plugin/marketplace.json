@@ -1,0 +1,12 @@
+{
+  "name": "claude-session-status",
+  "owner": { "name": "Ahmad Hasasneh" },
+  "metadata": { "description": "Session Status for Claude Code: a live sessions pane and coloured tab dots in VS Code" },
+  "plugins": [
+    {
+      "name": "session-status",
+      "source": "./",
+      "description": "Live status of every Claude Code session on this machine, with a coloured dot on each Claude tab in VS Code"
+    }
+  ]
+}

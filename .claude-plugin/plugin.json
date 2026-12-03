@@ -1,0 +1,19 @@
+{
+  "name": "session-status",
+  "version": "1.0.0",
+  "description": "Live status of every Claude Code session on this machine, with a coloured dot on each Claude tab in VS Code",
+  "author": { "name": "Ahmad Hasasneh" },
+  "homepage": "https://github.com/Ahmad-Hasasneh/claude-session-status",
+  "repository": "https://github.com/Ahmad-Hasasneh/claude-session-status",
+  "license": "MIT",
+  "keywords": ["sessions", "status", "vscode", "tabs"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "tab_dots": {
+      "type": "boolean",
+      "title": "Tab dots in VS Code",
+      "description": "Colour the Claude logo on each Claude tab by session state. This changes the installed Claude Code extension's files on your machine (a backup is kept) and needs Node.js. Off leaves the extension untouched.",
+      "default": true
+    }
+  }
+}
